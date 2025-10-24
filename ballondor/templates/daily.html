@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Daily Stats - {{today}}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+details summary{cursor:pointer; font-weight:bold; margin-top:10px;}
+input[type=checkbox]{margin-right:5px;}
+</style>
+</head>
+<body>
+<h1>Daily Stats - {{today}}</h1>
+<form method="post">
+Match Type: 
+<select name="match_type">
+    <option value="SC">Self Class</option>
+    <option value="IC">Inter Class</option>
+</select><br><br>
+
+{% for p in players %}
+<details open>
+<summary>{{p.name}} ({{p.role}})</summary>
+<div style="padding:10px;">
+    {% if p.role in ['Attacker','Midfielder'] %}
+    Goals: <input type="number" name="{{p.name}}_goals" value=0 min=0><br>
+    Assists: <input type="number" name="{{p.name}}_assists" value=0 min=0><br>
+    Shots: <input type="number" name="{{p.name}}_shots" value=0 min=0><br>
+    {% endif %}
+    
+    {% if p.role=='Attacker' %}
+    Difficult goal: <input type="checkbox" name="{{p.name}}_difficult"><br>
+    Dribble goal: <input type="checkbox" name="{{p.name}}_dribble"><br>
+    {% elif p.role=='Midfielder' %}
+    Clear assist: <input type="checkbox" name="{{p.name}}_clear_assist"><br>
+    Contribution attack+defense: <input type="checkbox" name="{{p.name}}_contribution"><br>
+    {% elif p.role=='Defender' %}
+    Clean sheet: <input type="checkbox" name="{{p.name}}_clean_sheet"><br>
+    Interception: <input type="checkbox" name="{{p.name}}_interception"><br>
+    Clearance: <input type="checkbox" name="{{p.name}}_clearance"><br>
+    Tackles: <input type="number" name="{{p.name}}_tackles" value=0 min=0><br>
+    {% elif p.role=='Keeper' %}
+    Clean sheet: <input type="checkbox" name="{{p.name}}_clean_sheet"><br>
+    Shots saved: <input type="number" name="{{p.name}}_shots_saved" value=0 min=0><br>
+    Penalty save: <input type="checkbox" name="{{p.name}}_penalty"><br>
+    Exceptional save: <input type="checkbox" name="{{p.name}}_exceptional"><br>
+    {% endif %}
+
+    Nutmeg: <input type="checkbox" name="{{p.name}}_nutmeg">
+    MOTM: <input type="checkbox" name="{{p.name}}_motm">
+    Unfair play: <input type="checkbox" name="{{p.name}}_fair_play"><br>
+</div>
+</details>
+{% endfor %}
+<br>
+<button type="submit">Submit Stats</button>
+</form>
+<br>
+<a href="{{ url_for('index') }}">Back</a>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Awards</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Awards</h1>
+
+{% for role, name in awards.items() %}
+    <p>{{role}} Award: <strong>{{name}}</strong></p>
+{% endfor %}
+
+{% if ballon %}
+<p style="font-size:1.5em; color:gold;">🏆 Ballon d'Or: {{ballon.name}}</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('index') }}">Back to Home</a>
+</body>
+</html>

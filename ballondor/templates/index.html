@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ballon d'Or Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Ballon d'Or Tracker</h1>
+
+<h2>Register Player</h2>
+<form method="post">
+    <label>Name:</label>
+    <input type="text" name="name" required>
+    <label>Role:</label>
+    <select name="role" required>
+        {% for r in roles %}
+            <option value="{{ r }}">{{ r }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Add Player</button>
+</form>
+
+<h2>Players</h2>
+<div class="player-list">
+    {% for p in players %}
+    <div class="player-card">
+        <div>
+            <strong>{{p.name}}</strong>
+            <span class="role-badge role-{{p.role}}">{{p.role}}</span>
+        </div>
+        <div>
+            {{p.points}} pts
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="margin-top:20px;">
+    <a href="{{ url_for('daily_admin') }}">Daily Stats</a>
+    <a href="{{ url_for('leaderboard') }}">Leaderboard</a> | 
+    <a href="{{ url_for('awards') }}">Awards</a>
+</div>
+</body>
+</html>
